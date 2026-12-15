@@ -29,13 +29,14 @@ Terraform in `terraform/aws` creates a VPC (`172.16.0.0/16`), a public subnet (`
 
 ## Configure GitHub deployment
 
-1. In GitHub, create an environment named `staging`. Add this environment secret and repository/environment variable:
+1. In GitHub, create an environment named `staging`. Add these environment secrets and repository/environment variable:
    - `STAGING_HOST`: for SSH, use private IP `172.16.20.40` when the runner is connected to the VPC; the Terraform outputs also include the public address for the HTTP health endpoint.
    - `STAGING_USER`: `ubuntu` for the Ubuntu 24.04 image.
    - `STAGING_SSH_KEY`: the full private-key contents from `sonar-key.pem`. Do not commit or otherwise store the private key in the repository.
-   - Secret `AWS_ROLE_TO_ASSUME`: ARN of a GitHub Actions OIDC role in AWS that allows ECR push access only to repository `stagingtest`.
+   - Secret `AWS_ACCESS_KEY_ID`: access key ID for a dedicated AWS IAM user/credential with ECR push permissions only for `stagingtest`.
+   - Secret `AWS_SECRET_ACCESS_KEY`: matching secret access key. Never commit either value or expose them in logs.
    - Variable `AWS_REGION`: the same AWS region used by Terraform (currently `eu-north-1`).
-2. Configure the AWS IAM OIDC provider for `token.actions.githubusercontent.com` and the role trust policy to allow only this GitHub repository's `staging` environment subject. Grant that role `ecr:GetAuthorizationToken` plus the required upload/push actions (`ecr:BatchCheckLayerAvailability`, `ecr:CompleteLayerUpload`, `ecr:InitiateLayerUpload`, `ecr:PutImage`, and `ecr:UploadLayerPart`) scoped to the `stagingtest` repository. The workflow uses OIDC; no long-lived AWS access keys are needed.
+2. Create dedicated, least-privilege AWS credentials for CI with `ecr:GetAuthorizationToken` and the required upload/push actions (`ecr:BatchCheckLayerAvailability`, `ecr:CompleteLayerUpload`, `ecr:InitiateLayerUpload`, `ecr:PutImage`, and `ecr:UploadLayerPart`) scoped to the `stagingtest` repository. Store the access key ID and secret access key as GitHub environment secrets. Prefer short-lived credentials or OIDC where supported; if using long-lived keys, rotate them regularly and revoke them immediately if exposed.
 3. Terraform creates ECR repository `stagingtest` with immutable tags, encryption, and scan-on-push. It also attaches a least-privilege ECR pull role to EC2. The deploy step obtains a temporary ECR login token on the instance using its IAM role and AWS CLI.
 4. The SSH rule allows only the configured `/32`. A standard GitHub-hosted runner will not have that source IP, so the deploy job needs a self-hosted runner using that same public egress IP, or a separately configured private connectivity approach. If your public IP changes, update the CIDR in `main.tf` and apply Terraform again.
 5. Push to `main`. The workflow tests and scans the filesystem, builds and scans the image, pushes `stagingtest:<commit-sha>` to ECR, then replaces the container named `basic-cicd` on the staging host. Configure environment protection/approval rules in GitHub if staging deployments need manual approval.

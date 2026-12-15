@@ -35,8 +35,7 @@ variable "instance_private_ip" {
 }
 
 variable "ssh_public_ip" {
-  description = "Your local machine's public IPv4 address (without CIDR suffix) allowed to connect to SSH."
+  description = "Your public IPv4 address allowed to connect to SSH; provide it without a CIDR suffix."
   type        = string
 }
-
 

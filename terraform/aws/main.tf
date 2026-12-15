@@ -140,14 +140,6 @@ resource "aws_security_group" "staging" {
   vpc_id      = aws_vpc.staging.id
 
   ingress {
-    description = "SSH from the user's public IPv4 address only"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["${var.ssh_public_ip}/32"]
-  }
-
-  ingress {
     description = "HTTP health endpoint"
     from_port   = 8080
     to_port     = 8080
