@@ -140,11 +140,11 @@ resource "aws_security_group" "staging" {
   vpc_id      = aws_vpc.staging.id
 
   ingress {
-    description = "SSH from the example public IPv4 address; replace with your own"
+    description = "SSH from the user's public IPv4 address only"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["8.8.8.8/32"]
+    cidr_blocks = ["${var.ssh_public_ip}/32"]
   }
 
   ingress {

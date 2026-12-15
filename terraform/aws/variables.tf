@@ -34,9 +34,9 @@ variable "instance_private_ip" {
   default     = "172.16.20.40"
 }
 
-variable "image_bucket_name" {
-  description = "Existing S3 bucket used to transfer scanned Docker image archives."
+variable "ssh_public_ip" {
+  description = "Your local machine's public IPv4 address (without CIDR suffix) allowed to connect to SSH."
   type        = string
-  default     = "aws-s3-bucket-lift-and-shift-120"
 }
+
 

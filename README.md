@@ -24,7 +24,7 @@ Terraform in `terraform/aws` creates a VPC (`172.16.0.0/16`), a public subnet (`
 
 1. Install Terraform and configure AWS credentials locally with permission to create EC2 instances, security groups, IAM roles/profiles, and an ECR repository.
 2. Ensure an EC2 key pair named `sonar-key` exists in the selected region. The key-pair name in AWS is distinct from the downloaded private-key filename; the default Terraform name is `sonar-key`, while the private file can be `sonar-key.pem`. If the AWS key pair itself has another name, set `key_pair_name` accordingly.
-3. Before applying, replace `8.8.8.8/32` in `terraform/aws/main.tf` with your own public IPv4 address followed by `/32`. `8.8.8.8` is Google's public DNS address and is only an example; unless your SSH connection originates from that address, SSH will be blocked. The EC2 private address `172.16.20.40` belongs to subnet `172.16.20.0/24`. The prior `172.16.10.30/16` address is private, not a public internet address, and would authorize a broad private network rather than one public host.
+3. Copy `terraform.tfvars.example` to `terraform.tfvars` and set `ssh_public_ip` to your current public IPv4 address (without `/32`). Terraform restricts inbound TCP port 22 to that address using `/32`; if your public IP changes, update the value and re-apply. The EC2 private address `172.16.20.40` belongs to subnet `172.16.20.0/24`.
 4. From `terraform/aws`, run `terraform init`, `terraform plan`, and `terraform apply`. Save the output `staging_public_ip` (or `staging_public_dns`). Wait for EC2 user-data to finish installing Docker.
 
 ## Configure GitHub deployment
