@@ -2,7 +2,7 @@
 
 A small Python HTTP service and GitHub Actions pipeline. The workflow runs tests and a Trivy filesystem scan on pushes and pull requests. On pushes to `main`, it builds a Docker image, scans it with Trivy, publishes the image only after the scan passes, and deploys it to a Docker host over SSH.
 
-## Run locally
+### Run locally
 
 Install test dependencies and run the test suite:
 
@@ -18,7 +18,7 @@ docker build -t basic-cicd .
 docker run --rm -p 8080:8080 basic-cicd
 ```
 
-## Provision the AWS staging host
+### Provision the AWS staging host
 
 Terraform in `terraform/aws` creates a VPC (`172.16.0.0/16`), a public subnet (`172.16.20.0/24`), and an Ubuntu 24.04 EC2 instance with private IP `172.16.20.40`. It installs Docker with `apt`, encrypts the root volume, requires IMDSv2, and opens HTTP port `8080`. The example SSH rule in `main.tf` is restricted to `8.8.8.8/32`.
 
