@@ -48,13 +48,13 @@ jobs:
           exit-code: "1"
 
   build-and-deploy:
-    name: Build, publish, and deploy to staging
+    name: Build, publish, and deploy to EC2
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [test, filesystem-scan]
     runs-on: ubuntu-latest
 
     environment:
-      name: staging
+      name: ec2
 
     permissions:
       contents: read
@@ -100,20 +100,29 @@ jobs:
       - name: Publish scanned Docker image
         run: docker push "${{ env.IMAGE_NAME }}:${{ github.sha }}"
 
-      - name: Deploy to staging over SSH
+      - name: Deploy to EC2 over SSH
         uses: appleboy/ssh-action@v1.2.0
         env:
           IMAGE: ${{ env.IMAGE_NAME }}:${{ github.sha }}
           AWS_REGION: ${{ vars.AWS_REGION }}
         with:
-          host: ${{ secrets.STAGING_HOST }}
-          username: ${{ secrets.STAGING_USER }}
-          key: ${{ secrets.STAGING_SSH_KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
           envs: IMAGE,AWS_REGION
           script: |
             set -eu
+
             REGISTRY="${IMAGE%%/*}"
+
             aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+
             docker pull "$IMAGE"
+
             docker rm -f basic-cicd || true
-            docker run -d --name basic-cicd --restart unless-stopped -p 8080:8080 "$IMAGE"
+
+            docker run -d \
+              --name basic-cicd \
+              --restart unless-stopped \
+              -p 8080:8080 \
+              "$IMAGE"
