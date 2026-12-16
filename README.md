@@ -298,29 +298,29 @@ The following screenshots demonstrate the successful execution of the Basic-CICD
 
 **GitHub Actions Pipeline Success**
 
-![CI/CD Pipeline Success](screenshots/cicd-pipeline-success.png)
+![CI/CD Pipeline Success](screenshots/cicd pipeline success.png)
 
 **CI/CD Pipeline Summary**
 
-![CI/CD Pipeline Summary](screenshots/cicd-pipeline-summary.png)
+![CI/CD Pipeline Summary](screenshots/cicd pipeline summary.png)
 
 ### 2. Containerization and Health Check
 
 **Docker Container and Application Health Check**
 
-![Docker and Health Check](screenshots/docker-and-health-check.png)
+![Docker and Health Check](screenshots/docker and health check.png)
 
 ### 3. Container Registry
 
 **Amazon Elastic Container Registry (ECR)**
 
-![Amazon ECR](screenshots/amazon-ecr.png)
+![Amazon ECR](screenshots/amazon ecr.png)
 
 ### 4. Security Scanning with Trivy
 
 **Trivy Quality Gate Failure**
 
-![Trivy Quality Failure](screenshots/trivy-quality-fail.png)
+![Trivy Quality Failure](screenshots/trivy quality fail.png)
 
 This screenshot demonstrates Trivy detecting vulnerabilities that caused the configured security quality gate to fail.
 
@@ -328,12 +328,12 @@ This screenshot demonstrates Trivy detecting vulnerabilities that caused the con
 
 **Application Running on EC2**
 
-![Running EC2](screenshots/running-ec2.png)
+![Running EC2](screenshots/running ec2.png)
 
 ### 6. Application Verification
 
 **Application Accessible Through Browser**
 
-![Application Status on Browser](screenshots/status-on-browser.png)
+![Application Status on Browser](screenshots/status on browser.png)
 
 These screenshots provide visual evidence of the CI/CD workflow, Docker deployment, vulnerability scanning, AWS ECR image storage, EC2 deployment, and application availability.
