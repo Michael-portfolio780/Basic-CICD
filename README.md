@@ -273,6 +273,7 @@ This configures Docker to restart the application container automatically after 
 - Automated container deployment.
 - Application health-check verification.
 
+
 ## Future Improvements
 
 - Replace AWS long-term credentials with GitHub Actions OIDC.
@@ -288,3 +289,51 @@ This configures Docker to restart the application container automatically after 
 This project demonstrates an automated CI/CD and DevSecOps workflow that integrates GitHub Actions, Trivy, Docker, Amazon ECR, AWS IAM, and EC2.
 
 By automating testing, security scanning, image publishing, and deployment, the solution reduces manual deployment activities and establishes a repeatable application delivery process.
+
+## Project Screenshots and Evidence
+
+The following screenshots demonstrate the successful execution of the Basic-CICD pipeline, containerization, security scanning, AWS deployment, and application health verification.
+
+### 1. CI/CD Pipeline Execution
+
+**GitHub Actions Pipeline Success**
+
+![CI/CD Pipeline Success](screenshots/cicd-pipeline-success.png)
+
+**CI/CD Pipeline Summary**
+
+![CI/CD Pipeline Summary](screenshots/cicd-pipeline-summary.png)
+
+### 2. Containerization and Health Check
+
+**Docker Container and Application Health Check**
+
+![Docker and Health Check](screenshots/docker-and-health-check.png)
+
+### 3. Container Registry
+
+**Amazon Elastic Container Registry (ECR)**
+
+![Amazon ECR](screenshots/amazon-ecr.png)
+
+### 4. Security Scanning with Trivy
+
+**Trivy Quality Gate Failure**
+
+![Trivy Quality Failure](screenshots/trivy-quality-fail.png)
+
+This screenshot demonstrates Trivy detecting vulnerabilities that caused the configured security quality gate to fail.
+
+### 5. AWS EC2 Deployment
+
+**Application Running on EC2**
+
+![Running EC2](screenshots/running-ec2.png)
+
+### 6. Application Verification
+
+**Application Accessible Through Browser**
+
+![Application Status on Browser](screenshots/status-on-browser.png)
+
+These screenshots provide visual evidence of the CI/CD workflow, Docker deployment, vulnerability scanning, AWS ECR image storage, EC2 deployment, and application availability.
